@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>System Breach</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      height: 100%;
+      cursor: none;
+    }
+    video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 10;
+    }
+    #message {
+      display: none;
+      position: fixed;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      font-size: 2em;
+      color: white;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <video id="scareVid" autoplay muted playsinline>
+    <source src="PhishingAwarenessFinalVideo.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <div id="message">You've been part of a cybersecurity awareness drill. <br> Don't click suspicious links. Your system is safe.</div>
+
+  <script>
+    // Disable keyboard
+    window.addEventListener('keydown', function(e) {
+      e.preventDefault();
+    }, true);
+
+    // Force fullscreen
+    function goFullscreen() {
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) {
+        elem.msRequestFullscreen();
+      }
+    }
+
+    // Request fullscreen on page load
+    window.onload = () => {
+      goFullscreen();
+      const vid = document.getElementById('scareVid');
+      vid.play();
+      vid.onended = () => {
+        vid.style.display = 'none';
+        document.getElementById('message').style.display = 'block';
+      };
+    };
+  </script>
+</body>
+</html>
